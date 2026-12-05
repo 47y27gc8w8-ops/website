@@ -1,5 +1,10 @@
-# Builds the Vite site and publishes dist/ to GitHub Pages on every push to master.
-# One-time setup: repository Settings → Pages → Build and deployment → Source: "GitHub Actions".
+# Publishes the static site to GitHub Pages at https://www.luca-greutert.ch on every push to main.
+# One-time setup:
+#   1. Repository Settings → Pages → Build and deployment → Source: "GitHub Actions".
+#   2. Repository Settings → Pages → Custom domain: www.luca-greutert.ch (tick "Enforce HTTPS" once the cert is issued).
+#   3. DNS at your registrar:
+#        www   CNAME  47y27gc8w8-ops.github.io.
+#        @     A      185.199.108.153 / 185.199.109.153 / 185.199.110.153 / 185.199.111.153
 name: Deploy to GitHub Pages
 
 on:
@@ -16,22 +21,26 @@ concurrency:
   group: pages
   cancel-in-progress: true
 
+env:
+  CUSTOM_DOMAIN: www.luca-greutert.ch
+
 jobs:
   build:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
-        with:
-          node-version: 22
-          cache: npm
-      - run: npm ci
-        env:
-          PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD: '1'
-      - run: npm run build
+
+      - name: Assemble site
+        run: |
+          mkdir _site
+          rsync -a --exclude '.git' --exclude '.github' --exclude '.taste-skill' --exclude '_site' ./ _site/
+          echo "$CUSTOM_DOMAIN" > _site/CNAME
+
+      - uses: actions/configure-pages@v5
+
       - uses: actions/upload-pages-artifact@v3
         with:
-          path: dist
+          path: _site
 
   deploy:
     needs: build
