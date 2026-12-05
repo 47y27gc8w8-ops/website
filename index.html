@@ -4,12 +4,13 @@
     <meta charset="UTF-8">
     <title>Luca Greutert</title>
     <link rel="stylesheet" href="styles.css">
-    <link rel="script" href="scripts.js">
+    <script src="scripts.js" defer></script>
+    <script src="https://www.google.com/recaptcha/api.js" async defer></script>
 </head>
 <body>
 <header class="header">
     <div class="navigation">
-        <h1>Luca Greutert</h1>
+        <h1><a href="index.html" title="Home">Luca Greutert</a></h1>
         <a href="#about" title="About" class="text">About</a>
         <a href="#projects-tab" title="Projects" class="text">Projects</a>
         <a href="#tech-stack" title="Tech Stack" class="text">Tech Stack</a>
@@ -118,12 +119,31 @@
             Contact
         </h2>
         <p class="text">
-            Email me at <a href="admin@luca-greutert.ch" title="email" class="text">admin@luca-greutert.ch</a>
+            Send a short message if you have a question, a project idea, or something useful to discuss.
+        </p>
+        <form id="contact-form" class="contact-form" action="https://formspree.io/f/mdegrnlp" method="POST">
+            <label class="text" for="contact-name">Name</label>
+            <input id="contact-name" name="name" type="text" autocomplete="name" required>
+
+            <label class="text" for="contact-email">Email</label>
+            <input id="contact-email" name="email" type="email" autocomplete="email" required>
+
+            <label class="text" for="contact-message">Message</label>
+            <textarea id="contact-message" name="message" rows="6" required></textarea>
+
+            <div class="g-recaptcha" data-sitekey="6LcMQjkuAAAAANDNrvHm87HdVI8_4YDMfPepRbsi"></div>
+
+            <button type="submit" class="button">Send message</button>
+            <p id="contact-status" class="text" role="status"></p>
+        </form>
+        <p class="text">
+            Or email me at <a href="mailto:admin@luca-greutert.ch" title="email" class="text">admin@luca-greutert.ch</a>
         </p>
     </section>
 
 
 </main>
+<footer class="footer text">© Luca Greutert Made in Switzerland</footer>
 
 </body>
 </html>

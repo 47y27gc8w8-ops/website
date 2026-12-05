@@ -1,5 +1,6 @@
 header,
-main {
+main,
+.navigation {
     max-width: 1100px;
     margin: 0 auto;
     padding: 0 16px;
@@ -88,4 +89,82 @@ p, a, .text {
     color: #fff;
     text-decoration: none;
     font-weight: bold;
+}
+
+body {
+    margin: 0;
+}
+
+.header {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    background: #fff;
+    border-bottom: 1px solid #ccc;
+}
+
+.navigation {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    height: 64px;
+}
+
+.navigation h1 {
+    margin: 0 auto 0 0;
+    font-family: Helvetica;
+    font-size: 1.25rem;
+    font-weight: 800;
+}
+
+.navigation a {
+    color: inherit;
+    text-decoration: none;
+}
+
+.navigation h1 a {
+    font-size: inherit;
+    font-weight: inherit;
+}
+
+.navigation a:hover {
+    text-decoration: underline;
+}
+
+section {
+    scroll-margin-top: 80px;
+}
+
+.contact-form {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    max-width: 520px;
+}
+
+.contact-form input,
+.contact-form textarea {
+    font: inherit;
+    padding: 8px 10px;
+    border: 1px solid #ccc;
+    border-radius: 2px;
+}
+
+.contact-form .g-recaptcha {
+    margin-top: 8px;
+}
+
+.contact-form .button {
+    background: none;
+    cursor: pointer;
+}
+
+.footer {
+    max-width: 1100px;
+    margin: 48px auto 0;
+    padding: 24px 16px;
+    box-sizing: border-box;
+    border-top: 1px solid #ccc;
+    font-family: Helvetica;
+    font-size: 0.85rem;
 }
